@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>نور الولاية - صلاة وأدعية الشيعة</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-mosque"></i> نور الولاية</h1>
+            <p>صلاتك · أدعيتك · سور القرآن الكاملة</p>
+        </header>
+
+        <div class="date-panel">
+            <div class="gregorian" id="gregorianDate"></div>
+            <div class="hijri" id="hijriDate"></div>
+            <div class="event-tag" id="eventTag">🤍 يَا عَلِيُّ مَدَد</div>
+        </div>
+
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="daily"><i class="fas fa-sun"></i> يومي</button>
+            <button class="tab-btn" data-tab="monthly"><i class="fas fa-moon"></i> شهري</button>
+            <button class="tab-btn" data-tab="yearly"><i class="fas fa-calendar-check"></i> سنوي</button>
+            <button class="tab-btn" data-tab="quran"><i class="fas fa-quran"></i> سور كاملة</button>
+        </div>
+
+        <!-- تبويب يومي -->
+        <div id="daily" class="tab-content active">
+            <div class="card">
+                <h3><i class="fas fa-clock"></i> أوقات الصلوات اليومية</h3>
+                <ul class="prayer-times" id="prayerTimes"></ul>
+                <p class="note"><i class="fas fa-pen-fancy"></i> يمكنك تعديل الأوقات حسب منطقتك.</p>
+            </div>
+            <div class="card">
+                <h3><i class="fas fa-hands-praying"></i> دعاء اليوم المبارك</h3>
+                <p id="dailyDua">اللهم صل على محمد وآل محمد وعجل فرجهم ...</p>
+                <button id="dailyDuaBtn" class="small-btn"><i class="fas fa-feather-alt"></i> دعاء آخر</button>
+            </div>
+            <div class="card">
+                <h3><i class="fas fa-dharmachakra"></i> تعقيبات و أذكار</h3>
+                <p>✦ سبحان الله والحمد لله ولا إله إلا الله والله أكبر (34 مرة)<br>✦ استغفر الله ربي وأتوب إليه<br>✦ الصلاة على محمد وآل محمد (100 مرة)</p>
+            </div>
+        </div>
+
+        <!-- تبويب شهري -->
+        <div id="monthly" class="tab-content">
+            <div class="card">
+                <h3><i class="fas fa-utensils"></i> أيام الصيام المستحبة هذا الشهر</h3>
+                <ul id="fastingDays"></ul>
+            </div>
+            <div class="card">
+                <h3><i class="fas fa-landmark"></i> مناسبات الشهر الحالي</h3>
+                <ul id="monthEvents"></ul>
+            </div>
+        </div>
+
+        <!-- تبويب سنوي -->
+        <div id="yearly" class="tab-content">
+            <div class="card">
+                <h3><i class="fas fa-calendar-star"></i> أهم المناسبات السنوية (أهل البيت عليهم السلام)</h3>
+                <div id="yearlyEventsList"></div>
+            </div>
+        </div>
+
+        <!-- تبويب السور القرآنية -->
+        <div id="quran" class="tab-content">
+            <div class="card">
+                <h3><i class="fas fa-book-quran"></i> السور الكاملة (يس، العنكبوت، الروم، الدخان، الرحمن، الواقعة، الملك)</h3>
+                <div id="surasContainer"></div>
+            </div>
+        </div>
+
+        <div class="quiz-area">
+            <button id="quizBtn"><i class="fas fa-lightbulb"></i> أسئلة عن هذا اليوم والشهر</button>
+            <div id="quizResult" class="quiz-result"></div>
+        </div>
+
+        <footer>
+            <i class="fas fa-heart"></i> كل عام وأنتم بخير · اللهم عجل لوليك الفرج
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

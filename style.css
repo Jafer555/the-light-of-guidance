@@ -1,0 +1,317 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Tajawal', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(145deg, #0b2f3c 0%, #1a4a5f 100%);
+    min-height: 100vh;
+    padding: 20px;
+    color: #f0f4f0;
+}
+
+.container {
+    max-width: 950px;
+    margin: 0 auto;
+    background: rgba(255, 248, 225, 0.1);
+    backdrop-filter: blur(2px);
+    border-radius: 48px;
+    box-shadow: 0 30px 40px rgba(0, 0, 0, 0.35);
+    overflow: hidden;
+    border: 1px solid rgba(255, 215, 150, 0.4);
+}
+
+header {
+    background: #0d2c36e6;
+    padding: 24px 20px 18px;
+    text-align: center;
+    border-bottom: 3px solid #e2b874;
+}
+
+header h1 {
+    font-size: 2.1rem;
+    font-weight: 800;
+    color: #ffefcf;
+    text-shadow: 0 3px 8px #00000030;
+}
+
+header h1 i {
+    color: #f4c542;
+    margin-left: 12px;
+}
+
+header p {
+    font-size: 1rem;
+    margin-top: 8px;
+    opacity: 0.9;
+    font-weight: 500;
+}
+
+.date-panel {
+    background: #1d4d5ec9;
+    padding: 18px 20px;
+    text-align: center;
+    border-bottom: 1px solid #e9c58660;
+}
+
+.gregorian {
+    font-size: 1.4rem;
+    font-weight: 700;
+}
+
+.hijri {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: #ffdfa5;
+    margin: 6px 0;
+}
+
+.event-tag {
+    background: #e7b351d0;
+    display: inline-block;
+    padding: 6px 18px;
+    border-radius: 60px;
+    font-size: 0.9rem;
+    font-weight: bold;
+    color: #09212b;
+    margin-top: 8px;
+}
+
+.tabs {
+    display: flex;
+    flex-wrap: wrap;
+    background: #0f3848;
+    gap: 5px;
+    padding: 12px 12px 0 12px;
+}
+
+.tab-btn {
+    flex: 1 0 auto;
+    background: #1a4f62;
+    border: none;
+    padding: 10px 0;
+    font-size: 1rem;
+    font-weight: bold;
+    font-family: inherit;
+    color: #ffefcf;
+    border-radius: 30px 30px 8px 8px;
+    cursor: pointer;
+    transition: 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.tab-btn.active {
+    background: #e2b874;
+    color: #09212b;
+    box-shadow: 0 -3px 0 #261f12;
+}
+
+.tab-content {
+    display: none;
+    padding: 20px 20px 30px;
+    animation: fade 0.25s ease;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+@keyframes fade {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.card {
+    background: #fffef7e6;
+    border-radius: 36px;
+    padding: 18px 24px;
+    margin-bottom: 22px;
+    color: #1d3e49;
+    box-shadow: 0 12px 18px rgba(0, 0, 0, 0.1);
+}
+
+.card h3 {
+    font-size: 1.5rem;
+    font-weight: 800;
+    border-right: 6px solid #f0b84d;
+    padding-right: 15px;
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #1f4a5a;
+}
+
+.prayer-times {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 10px;
+}
+
+.prayer-times li {
+    background: #ece3d4;
+    padding: 10px 12px;
+    border-radius: 50px;
+    font-weight: 600;
+    text-align: center;
+}
+
+.note {
+    font-size: 0.75rem;
+    margin-top: 12px;
+    color: #6f5b3a;
+}
+
+.small-btn {
+    background: #dbaa4a;
+    border: none;
+    padding: 6px 14px;
+    border-radius: 60px;
+    font-weight: bold;
+    color: #242105;
+    margin-top: 12px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.small-btn:hover {
+    background: #c1923a;
+}
+
+ul {
+    padding-right: 20px;
+}
+
+li {
+    margin: 8px 0;
+}
+
+.quiz-area {
+    margin: 10px 20px 25px;
+    text-align: center;
+}
+
+#quizBtn {
+    background: #ffcf7a;
+    border: none;
+    width: 90%;
+    padding: 18px 0;
+    font-size: 1.3rem;
+    font-weight: bold;
+    border-radius: 80px;
+    color: #1c3a42;
+    cursor: pointer;
+    box-shadow: 0 6px 0 #a2712c;
+    margin-bottom: 16px;
+}
+
+#quizBtn:active {
+    transform: translateY(2px);
+}
+
+.quiz-result {
+    background: #eef3e3dd;
+    border-radius: 36px;
+    padding: 18px;
+    text-align: right;
+    display: none;
+    color: #1e3b42;
+    backdrop-filter: blur(4px);
+}
+
+.quiz-result.show {
+    display: block;
+}
+
+.quiz-question {
+    background: white;
+    margin: 12px 0;
+    padding: 14px;
+    border-radius: 28px;
+}
+
+.quiz-question p {
+    font-weight: 800;
+    color: #bb7a1b;
+}
+
+.quiz-answer {
+    margin-top: 8px;
+    padding-right: 15px;
+    border-right: 4px solid #ebb861;
+}
+
+footer {
+    text-align: center;
+    padding: 16px;
+    font-size: 0.8rem;
+    background: #07212b;
+    color: #cbd4bc;
+}
+
+/* أنماط السور */
+.sura-card {
+    background: #fff3e1;
+    border-radius: 28px;
+    margin-bottom: 20px;
+    overflow: hidden;
+}
+
+.sura-header {
+    background: #1f5c6e;
+    padding: 16px 20px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #ffefcf;
+    font-weight: bold;
+    font-size: 1.3rem;
+}
+
+.sura-content {
+    display: none;
+    padding: 20px;
+    background: #fefaf0;
+    color: #1e3a44;
+    line-height: 1.8;
+    font-size: 1rem;
+    max-height: 500px;
+    overflow-y: auto;
+    border-top: 2px solid #e2b874;
+    white-space: pre-wrap;
+    font-family: 'Tajawal', 'Arial';
+}
+
+.sura-content.open {
+    display: block;
+}
+
+@media (max-width: 600px) {
+    .sura-header {
+        font-size: 1.1rem;
+    }
+    .tab-btn {
+        font-size: 0.85rem;
+    }
+    .card h3 {
+        font-size: 1.3rem;
+    }
+    .hijri {
+        font-size: 1.4rem;
+    }
+}
